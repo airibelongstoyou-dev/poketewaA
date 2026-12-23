@@ -1,0 +1,5 @@
+=== PANDUAN MENAMBAH ARENA CUSTOM ===
+1. Taruh file gambar latar arena PNG/JPG (rekomendasi 800x800 atau 1280x720) di folder:
+   assets/custom_arenas/<nama_arena>.png
+2. Di dalam game, buka tombol [🗺️ Arena] -> klik tombol [+ Tambah Arena],
+   lalu isi Nama Arena, Elemen Bonus, Path File Gambar atau pilih langsung file foto dari galeri/komputer!

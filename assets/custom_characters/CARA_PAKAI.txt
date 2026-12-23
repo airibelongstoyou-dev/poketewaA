@@ -1,0 +1,7 @@
+=== PANDUAN MENAMBAH KARAKTER & SKILL CUSTOM (5 FRAME IDLE ANIMASI) ===
+1. Taruh 5 gambar PNG animasi idle karakter kamu (00.png, 01.png, 02.png, 03.png, 04.png)
+   di dalam folder: assets/custom_characters/<nama_karakter>/
+2. Taruh 5 gambar PNG animasi skill kamu (00.png, 01.png, 02.png, 03.png, 04.png)
+   di dalam folder: assets/skills/<nama_skill>/
+3. Buka game -> klik tombol [☰ Menu] -> pilih [✨ Custom Studio],
+   lalu isi Nama, Tipe Elemen, Info Profil, Statistik, Nama Folder Karakter & Skill, atau upload langsung 5 file gambarnya!

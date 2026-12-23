@@ -1,0 +1,42 @@
+{
+  "characters": [
+    {
+      "id": "contoh_hero",
+      "name": "Contoh Hero",
+      "dexNum": "CST-01",
+      "category": "pokemon",
+      "types": [
+        "FIRE",
+        "DRAGON"
+      ],
+      "folder": "assets/custom_characters/contoh_hero",
+      "frames": 5,
+      "baseHp": 120,
+      "baseAtk": 95,
+      "baseDef": 80,
+      "baseSpAtk": 100,
+      "baseSpDef": 85,
+      "baseSpd": 90,
+      "ability": "Flame Aura",
+      "abilityDesc": "Karakter custom dari folder dengan 5 frame animasi idle.",
+      "passiveName": "Custom Spirit",
+      "passiveDesc": "Meredam 30% damage serangan & meningkatkan ATK +20% saat terkena hit!",
+      "moves": [
+        {
+          "name": "Custom Nova",
+          "power": 110,
+          "acc": 100,
+          "pp": 10,
+          "type": "attack",
+          "elem": "FIRE",
+          "category": "Special",
+          "skillFolder": "contoh_skill_custom",
+          "skillFrames": 5,
+          "delivery": "projectile",
+          "flash": "rgba(249, 115, 22, 0.85)",
+          "desc": "Menembakkan gelombang energi custom 5-frame ke arah lawan."
+        }
+      ]
+    }
+  ]
+}

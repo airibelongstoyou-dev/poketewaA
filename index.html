@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PokéTewa Mini</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="style.css?v=78" />
+  <meta name="theme-color" content="#1e2230" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+</head>
+<body>
+<!-- PR_AUTHENTIC_INTRO_START -->
+  <div id="pr-crt-intro-screen" style="position:fixed;inset:0;background:#08090d;z-index:2147483646;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-family:'Courier New',monospace;text-align:center;padding:16px;">
+    <img id="pr-intro-spin-ball" src="assets/ui/pokeball.png" alt="Loading" style="width:56px;height:56px;image-rendering:pixelated;margin-bottom:14px;animation:prSpinBall 1.1s linear infinite;" onerror="this.src='icons/icon-192.png'" />
+    <img src="assets/ui/pokerogue_intro_logo.png" alt="PokéTewa" style="max-width:340px;width:78%;image-rendering:pixelated;margin-bottom:6px;" onerror="this.src='assets/ui/pokerogue_logo_128.png'" />
+    <div style="color:#facc15;font-weight:bold;font-size:0.9rem;letter-spacing:1.5px;text-shadow:2px 2px 0 #000;margin-bottom:14px;">
+      Game by REFNO &amp; AIRI
+    </div>
+    <div style="width:260px;height:12px;background:#1e293b;border:2px solid #94a3b8;border-radius:4px;overflow:hidden;margin-bottom:8px;">
+      <div id="pr-intro-bar-fill" style="width:0%;height:100%;background:linear-gradient(90deg,#ef4444,#facc15,#22c55e);transition:width 0.15s linear;"></div>
+    </div>
+    <div id="pr-intro-status-txt" style="font-size:0.78rem;color:#cbd5e1;margin-bottom:12px;">Loading PokéTewa Assets... 0%</div>
+    <div style="max-width:440px;font-size:0.7rem;color:#f87171;line-height:1.4;background:rgba(127,29,29,0.28);border:1px solid #ef4444;padding:6px 10px;border-radius:4px;">
+      This is a non-profit fan-made game. Pokémon and all respective names are trademarks of Nintendo / Creatures Inc. / GAME FREAK inc.
+    </div>
+  </div>
+  <style>
+    @keyframes prSpinBall {
+      0%   { transform: rotate(0deg) scale(1); }
+      50%  { transform: rotate(180deg) scale(1.12); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+  </style>
+  <script>
+    (function() {
+      let pct = 0;
+      const bar = document.getElementById("pr-intro-bar-fill");
+      const txt = document.getElementById("pr-intro-status-txt");
+      const intro = document.getElementById("pr-crt-intro-screen");
+      const timer = setInterval(function() {
+        pct += 14;
+        if (pct > 100) pct = 100;
+        if (bar) bar.style.width = pct + "%";
+        if (txt) txt.textContent = pct < 100 ? ("Loading PokéTewa Assets... " + pct + "%") : "Ready! Starting Game...";
+        if (pct >= 100) {
+          clearInterval(timer);
+          setTimeout(function() {
+            if (intro) intro.style.display = "none";
+          }, 320);
+        }
+      }, 110);
+    })();
+  </script>
+<!-- PR_AUTHENTIC_INTRO_END -->
+  <div id="game-container">
+    <!-- 1. LAYAR JUDUL (TITLE SCREEN) -->
+    <div id="screen-title" class="screen active">
+      <div class="title-bg">
+        <div class="title-overlay">
+          <h1 class="logo-text">Poké<span>Rogue</span></h1>
+          <div class="version-text">Mini v5.5 - Pokémon Info &amp; Trainer Profile</div>
+          <div class="menu-box">
+            <button type="button" class="menu-btn" onclick="goToStarter()">▶ New Game</button>
+            <button type="button" class="menu-btn" onclick="openTrainerModal()">👤 Nama Trainer</button>
+            <button type="button" class="menu-btn" onclick="openBgModal(false)">🗺 Pilih Arena</button>
+          </div>
+          <div class="biome-badge-title">
+            OT: <span id="title-ot-label">Trainer</span> | Arena: <span id="title-bg-label">Plains</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. LAYAR PEMILIHAN STARTER & TIM -->
+    <div id="screen-starter" class="screen">
+      <div class="starter-layout">
+        <!-- Kolom Detail -->
+        <div class="starter-detail">
+          <div id="detail-dex" class="dex-no">No. 0025</div>
+          <img id="detail-sprite" src="assets/pikachu/00.png" alt="Preview" class="sprite-preview-img" />
+          <h2 id="detail-name">Pikachu</h2>
+          <div id="detail-type" class="type-badge type-ELECTR">ELECTR</div>
+          <div id="detail-stat" class="stat-info">Ability: Static<br />Cost: 4 Pts</div>
+          <button type="button" class="action-btn info-mini-btn" onclick="openStarterSummary()">📋 Info Profil</button>
+        </div>
+
+        <!-- Kolom Party -->
+        <div class="starter-party">
+          <h3>PARTY</h3>
+          <div class="party-slots">
+            <div id="party-slot-0" class="party-slot" onclick="removePartySlot(0)">?</div>
+            <div id="party-slot-1" class="party-slot" onclick="removePartySlot(1)">?</div>
+            <div id="party-slot-2" class="party-slot" onclick="removePartySlot(2)">?</div>
+          </div>
+          <div style="font-size:0.75rem;font-weight:bold;"><span id="used-points">0</span>/10</div>
+          <button type="button" class="action-btn secondary-btn" onclick="openBgModal(false)">🗺 Arena</button>
+          <button type="button" id="btn-start-run" class="action-btn" onclick="openEnemySelect()">Pilih Lawan ▶</button>
+        </div>
+
+        <!-- Kolom Grid Karakter -->
+        <div class="starter-box">
+          <div class="box-title">Pilih Tim (Klik Kartu -&gt; Lihat Info Profil)</div>
+          <div id="starter-grid" class="box-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. LAYAR ARENA PERTARUNGAN -->
+    <div id="screen-battle" class="screen">
+      <div id="battle-field" class="battle-field">
+        <div id="screen-flash" class="screen-flash"></div>
+
+        <div class="top-hud">
+          <div><span id="battle-bg-label">Plains</span> - <span id="wave-num">1</span></div>
+          <div class="top-hud-money">₽ <span id="money-num">1,000</span></div>
+        </div>
+
+        <!-- HUD Musuh -->
+        <div id="enemy-hud-box" class="pr-hud pr-enemy-hud">
+          <div class="pr-hud-body">
+            <div class="pr-hud-top">
+              <span><span id="enemy-name">Wild Pokémon</span><span class="gender-m">♂</span></span>
+              <span class="pr-lv">Lv. <span id="enemy-lv">5</span></span>
+            </div>
+            <div class="pr-hp-row">
+              <span class="pr-hp-tag">HP</span>
+              <div class="pr-hp-track">
+                <div id="enemy-hp-bar" class="pr-hp-fill"></div>
+              </div>
+            </div>
+          </div>
+          <div class="pr-hud-side-badge">
+            <div id="enemy-caught-dot" class="caught-pokeball-icon"></div>
+          </div>
+        </div>
+
+        <!-- Platform Musuh -->
+        <div class="platform enemy-platform">
+          <img id="enemy-sprite" src="assets/enemy/00.png" alt="Enemy" class="pokemon-sprite-img" />
+          <img id="catch-ball-sprite" src="assets/ui/pokeball.png" alt="Ball" class="catch-ball-img hidden" />
+          <div id="catch-stars" class="catch-stars hidden">✦ ✦ ✦</div>
+          <img id="enemy-skill-fx" src="" alt="" class="skill-fx-img hidden" />
+        </div>
+
+        <!-- Platform Pemain -->
+        <div class="platform player-platform">
+          <img id="trainer-intro-sprite" src="assets/ui/trainer_back.png" alt="Trainer" class="trainer-sprite-img hidden" />
+          <img id="player-sprite" src="assets/pikachu/00.png" alt="Player" class="pokemon-sprite-img player-flip" />
+          <img id="player-skill-fx" src="" alt="" class="skill-fx-img hidden" />
+        </div>
+
+        <!-- HUD Pemain -->
+        <div id="player-hud-box" class="pr-hud pr-player-hud">
+          <div id="player-type-emblem" class="pr-type-emblem">⚡</div>
+          <div class="pr-hud-body">
+            <div class="pr-hud-top">
+              <span><span id="player-name">Pikachu</span><span class="gender-m">♂</span></span>
+              <span class="pr-lv">Lv. <span id="player-lv">5</span></span>
+            </div>
+            <div class="pr-hp-row">
+              <span class="pr-hp-tag">HP</span>
+              <div class="pr-hp-track">
+                <div id="player-hp-bar" class="pr-hp-fill"></div>
+              </div>
+            </div>
+            <div class="pr-hp-num" id="player-hp-text">35/35</div>
+            <div class="pr-exp-row">
+              <span class="pr-exp-tag">EXP</span>
+              <div class="pr-exp-track">
+                <div id="player-exp-bar" class="pr-exp-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel Dialog & Tombol Aksi Bawah -->
+      <div class="battle-bottom">
+        <div id="battle-log" class="dialog-box">Memuat pertarungan...</div>
+
+        <div id="menu-switch-prompt" class="command-grid switch-prompt-grid hidden">
+          <button type="button" class="cursor-opt" onclick="answerSwitchPrompt(true)">▶ Yes</button>
+          <button type="button" class="cursor-opt" onclick="answerSwitchPrompt(false)">No</button>
+        </div>
+
+        <div id="menu-main" class="command-grid">
+          <button type="button" onclick="showMoves()">▶ Fight</button>
+          <button type="button" onclick="throwBall()">Ball</button>
+          <button type="button" onclick="openPartyModal(false)">Pokémon</button>
+          <button type="button" onclick="openEnemySelectInBattle()">Lawan</button>
+          <button type="button" style="grid-column:span 2;background:#1d3557;color:#ffd166;" onclick="openBgModal(true)">🗺 Ganti Background Arena</button>
+        </div>
+
+        <div id="menu-moves" class="command-grid hidden">
+          <button type="button" id="move-btn-0" onclick="useMove(0)">Move 1</button>
+          <button type="button" id="move-btn-1" onclick="useMove(1)">Move 2</button>
+          <button type="button" id="move-btn-2" onclick="useMove(2)">Move 3</button>
+          <button type="button" onclick="backToMain()">← Kembali</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 1: POKÉMON INFO «STATUS» -->
+    <div id="pokemon-info-modal" class="modal hidden">
+      <div class="pk-summary-window">
+        <div class="pk-summary-header">
+          <div class="pk-summary-title">Pokémon Info <span class="pk-tab-arrows">« <span id="summary-tab-name">STATUS</span> »</span></div>
+          <div class="pk-tab-switch">
+            <button type="button" id="tab-btn-status" class="pk-tab-btn active" onclick="switchSummaryTab('STATUS')">PROFILE</button>
+            <button type="button" id="tab-btn-stats" class="pk-tab-btn" onclick="switchSummaryTab('STATS')">STATS &amp; MOVES</button>
+            <button type="button" class="pk-close-x" onclick="closePokemonSummary()">✕</button>
+          </div>
+        </div>
+        <div class="pk-summary-body">
+          <div class="pk-left-pane">
+            <div class="pk-dex-ribbon">No <span id="sum-dex">0025</span></div>
+            <div class="pk-candy-row">
+              <img src="assets/ui/candy.png" alt="Candy" class="pk-candy-icon" />
+              <span>x <span id="sum-candy">0</span></span>
+            </div>
+            <div class="pk-sprite-stage">
+              <img id="sum-sprite" src="assets/pikachu/00.png" alt="Sprite" class="pk-summary-sprite" />
+            </div>
+            <div id="sum-name" class="pk-name-bar">Pikachu</div>
+            <div class="pk-level-bar">
+              <img src="assets/ui/pokeball.png" alt="Ball" class="pk-mini-ball" />
+              <span class="pk-lv-text">Lv. <span id="sum-lv">5</span></span>
+              <span class="pk-gender-icon">♂</span>
+            </div>
+          </div>
+
+          <div id="sum-pane-status" class="pk-right-pane">
+            <div class="pk-section-tag">PROFILE</div>
+            <div class="pk-profile-card">
+              <div class="pk-ot-row">
+                <span><span class="pk-label-grey">OT/Trainer</span> <span id="sum-ot" class="pk-ot-name">Trainer</span> <button type="button" class="pk-edit-ot-btn" onclick="openTrainerModal()">✏</button></span>
+                <span><span class="pk-label-grey">ID No.</span> <span id="sum-id-no">00000</span></span>
+              </div>
+              <div class="pk-type-row">
+                <span class="pk-label-grey">Type/</span>
+                <span id="sum-type-badge" class="type-badge type-ELECTR">ELECTR</span>
+              </div>
+            </div>
+
+            <div class="pk-section-tag">ABILITY</div>
+            <div class="pk-ability-card">
+              <div id="sum-ability-name" class="pk-ability-title">Static</div>
+              <div id="sum-ability-desc" class="pk-ability-desc">Contact with the Pokémon may cause paralysis.</div>
+            </div>
+
+            <div class="pk-section-tag">TRAINER MEMO</div>
+            <div class="pk-memo-card">
+              <div><span id="sum-nature" class="pk-nature-red">Hardy</span> nature,</div>
+              <div>apparently met at Lv. <span id="sum-met-lv">5</span>,</div>
+              <div id="sum-met-loc" class="pk-loc-red">Somewhere you can't remember.</div>
+            </div>
+          </div>
+
+          <div id="sum-pane-stats" class="pk-right-pane hidden">
+            <div class="pk-section-tag">BATTLE STATS</div>
+            <div id="sum-stats-box" class="pk-profile-card"></div>
+            <div class="pk-section-tag">KNOWN MOVES</div>
+            <div id="sum-moves-box" class="pk-ability-card"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: NAMA TRAINER -->
+    <div id="trainer-name-modal" class="modal hidden">
+      <div class="modal-content" style="max-width:360px;">
+        <h3>Buat Nama Profil Trainer (OT)</h3>
+        <p style="font-size:0.8rem;margin:8px 0;">Nama ini akan tampil di kartu Pokémon Info (OT) milikmu.</p>
+        <input type="text" id="input-trainer-name" class="trainer-input" maxlength="16" placeholder="Masukkan nama..." />
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;">
+          <button type="button" class="action-btn" onclick="saveTrainerName()">Simpan</button>
+          <button type="button" class="action-btn secondary-btn" onclick="closeTrainerModal()">Batal</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 3: PILIH BACKGROUND ARENA -->
+    <div id="bg-select-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Pilih Background Arena (Biome):</h3>
+        <div id="bg-select-grid" class="bg-select-grid"></div>
+        <button type="button" class="action-btn" style="margin-top:10px;" onclick="closeBgModal()">Tutup</button>
+      </div>
+    </div>
+
+    <!-- MODAL 4: GANTI POKÉMON PARTY -->
+    <div id="party-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Tim Pokémon Kamu:</h3>
+        <div id="party-switch-list" class="party-switch-list"></div>
+        <button type="button" id="btn-close-party" class="action-btn" style="margin-top:10px;" onclick="closePartyModal()">Tutup</button>
+      </div>
+    </div>
+
+    <!-- MODAL 5: PILIH LAWAN (LOBBY) -->
+    <div id="enemy-select-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Pilih Musuh yang Ingin Dilawan:</h3>
+        <div id="enemy-select-grid" class="enemy-select-grid"></div>
+        <button type="button" class="action-btn" style="margin-top:10px;" onclick="closeEnemySelect()">← Kembali</button>
+      </div>
+    </div>
+
+    <!-- MODAL 6: PILIH LAWAN (DALAM BATTLE) -->
+    <div id="battle-enemy-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Pilih Lawan Berikutnya:</h3>
+        <div id="battle-enemy-grid" class="enemy-select-grid"></div>
+        <button type="button" class="action-btn" style="margin-top:10px;" onclick="closeEnemySelectInBattle()">Batal</button>
+      </div>
+    </div>
+
+    <!-- MODAL 7: HADIAH SELESAI WAVE -->
+    <div id="reward-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Wave Selesai! Pilih Hadiah:</h3>
+        <div class="reward-cards">
+          <button type="button" class="reward-card" onclick="pickReward('potion')">🧪 Potion<small>Pulihkan 20 HP Tim</small></button>
+          <button type="button" class="reward-card" onclick="pickReward('rarecandy')">🍬 Rare Candy<small>Naik 1 Level</small></button>
+          <button type="button" class="reward-card" onclick="pickReward('protein')">💪 Protein<small>+2 Attack Permanen</small></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 8: ANIMASI EVOLUSI -->
+    <div id="evolution-modal" class="modal hidden">
+      <div class="evo-screen-box">
+        <div class="evo-stage">
+          <div id="evo-aura-glow" class="evo-aura-glow"></div>
+          <img id="evo-sprite-img" src="" alt="Evolving Pokémon" class="evo-sprite" />
+        </div>
+        <div id="evo-dialog-box" class="evo-dialog-box">What? Pokémon is evolving!</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./game.js?v=110"></script>
+
+<script>
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./sw.js").catch(function(err) {
+      console.warn("SW registration skipped:", err);
+    });
+  });
+}
+</script>
+
+</body>
+</html>
